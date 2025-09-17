@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "438115551385",
+    "project_id": "flutterfirebase-73ae6",
+    "storage_bucket": "flutterfirebase-73ae6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:438115551385:android:965a6abc30487ed4785008",
+        "android_client_info": {
+          "package_name": "com.techiii.flutter_firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDm32ASa_NsU0Se42p7BTpOKbD62ainaHM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
