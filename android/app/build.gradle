@@ -1,0 +1,42 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+
+    // ✅ Apply without version
+    id("com.google.gms.google-services")
+}
+
+android {
+    namespace = "com.example.flutter_firebase" // change to your actual package name
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.example.flutter_firebase" // change to your actual app id
+        minSdk = 23
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+}
+
+dependencies {
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:1.9.22")
+
+    // Firebase BOM (Bill of Materials) - keeps versions aligned
+    implementation(platform("com.google.firebase:firebase-bom:33.1.2"))
+
+    // Example Firebase services (add the ones you need)
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+}
