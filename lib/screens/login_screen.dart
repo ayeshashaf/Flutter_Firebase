@@ -17,8 +17,7 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
-
-  final _auth =  FirebaseAuth.instance;
+  final _auth = FirebaseAuth.instance;
   bool loading = false;
 
   @override
@@ -28,28 +27,32 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void login(){
+  void login() {
     setState(() {
       loading = true;
     });
-    _auth.signInWithEmailAndPassword(
-
-        email: emailController.text.toString(),
-        password:passwordController.text.toString() ).then((value){
-      setState(() {
-        loading = false;
-      });
+    _auth
+        .signInWithEmailAndPassword(
+          email: emailController.text.toString(),
+          password: passwordController.text.toString(),
+        )
+        .then((value) {
+          setState(() {
+            loading = false;
+          });
           Utils().toastMessage(value.user!.email.toString());
-          Navigator.push(context, MaterialPageRoute(
-              builder: (context)=>PostScreen() ));
-
-    }).onError((error ,stackTrace){
-      setState(() {
-        loading = false;
-      });
-      debugPrint(error.toString());
-    Utils().toastMessage(error.toString());
-    });
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => PostScreen()),
+          );
+        })
+        .onError((error, stackTrace) {
+          setState(() {
+            loading = false;
+          });
+          debugPrint(error.toString());
+          Utils().toastMessage(error.toString());
+        });
   }
 
   @override
@@ -115,7 +118,6 @@ class _LoginScreenState extends State<LoginScreen> {
               onTap: () {
                 if (_formField.currentState!.validate()) {
                   login();
-
                 }
                 ;
               },
