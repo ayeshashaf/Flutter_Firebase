@@ -46,9 +46,10 @@ class _AddPostsState extends State<AddPosts> {
               setState(() {
                 loading = true;
               });
-                firebaseRef.child(DateTime.now().millisecondsSinceEpoch.toString()).set({
+              String id = DateTime.now().millisecondsSinceEpoch.toString();
+                firebaseRef.child(id).set({
                 'title' : postController.text.toString(),
-                  'id' : DateTime.now().millisecondsSinceEpoch.toString()
+                  'id' : id
                 }).then((value){
                   setState(() {
                     loading = false;
@@ -67,4 +68,5 @@ class _AddPostsState extends State<AddPosts> {
       ),
     );
   }
+
 }

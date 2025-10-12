@@ -17,6 +17,7 @@ class PostScreen extends StatefulWidget {
 class _PostScreenState extends State<PostScreen> {
   final auth = FirebaseAuth.instance;
   final searchFilter = TextEditingController();
+  final editController = TextEditingController();
 
   final database = FirebaseDatabase.instanceFor(
     app: Firebase.app(),
@@ -71,10 +72,8 @@ class _PostScreenState extends State<PostScreen> {
                 prefixIcon: Icon(Icons.search),
                 border: OutlineInputBorder(),
               ),
-              onChanged: (String value){
-                setState(() {
-
-                });
+              onChanged: (String value) {
+                setState(() {});
               },
             ),
           ),
@@ -84,20 +83,47 @@ class _PostScreenState extends State<PostScreen> {
               defaultChild: Text('Loading'),
               itemBuilder: (context, snapshot, animation, index) {
                 final title = snapshot.child('title').value.toString();
-                if(searchFilter.text.isEmpty){
+                if (searchFilter.text.isEmpty) {
+                  return ListTile(
+                    title: Text(snapshot.child('title').value.toString()),
+                    subtitle: Text(snapshot.child('id').value.toString()),
+                    trailing: PopupMenuButton(
+                      icon: Icon(Icons.more_vert),
+                      itemBuilder: (context) => [
+                        PopupMenuItem(
+                          value: 1,
+                          child: ListTile(
+                            onTap: (){
+                              Navigator.pop(context);
+                              showMyDialog(title,snapshot.child('id').value.toString());
+                            },
+                            title: Text('Edit'),
+                            leading: Icon(Icons.edit),
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: 2,
+                          child: ListTile(
+                            onTap: (){
+                              ref.child(snapshot.child('id').value.toString()).remove();
+                            },
+                            title: Text('Delete'),
+                            leading: Icon(Icons.delete),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                } else if (title.toLowerCase().contains(
+                  searchFilter.text.toLowerCase().toString(),
+                )) {
                   return ListTile(
                     title: Text(snapshot.child('title').value.toString()),
                     subtitle: Text(snapshot.child('id').value.toString()),
                   );
-                }else if(title.toLowerCase().contains(searchFilter.text.toLowerCase().toString())){
-                  return ListTile(
-                    title: Text(snapshot.child('title').value.toString()),
-                    subtitle: Text(snapshot.child('id').value.toString()),
-                  );
-                }else{
-                     return Container();
+                } else {
+                  return Container();
                 }
-
               },
             ),
           ),
@@ -115,6 +141,39 @@ class _PostScreenState extends State<PostScreen> {
         },
       ),
     );
+  }
+  Future<void >showMyDialog(String title, String id)async{
+    editController.text = title;
+    return showDialog(
+        context: context,
+        builder: (BuildContext context){
+          return AlertDialog(
+            title: Text('Update'),
+            content: Container(
+              child: TextField(
+            controller: editController,
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: (){
+                Navigator.pop(context);
+              },
+                  child: Text('Cancel')),
+              TextButton(onPressed: (){
+                Navigator.pop(context);
+                ref.child(id).update({
+                  'title' : editController.text.toString(),
+                }).then((value){
+                  Utils().toastMessage('Post Update');
+                }).onError((error,stackTrace){
+                    Utils().toastMessage(error.toString());
+                });
+              },
+                  child: Text('Update')),
+            ],
+
+          );
+        });
   }
 }
 
