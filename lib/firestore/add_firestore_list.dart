@@ -50,6 +50,7 @@ class _AddFirestoreListState extends State<AddFirestoreList> {
                     'title' : postController.text.toString(),
                     'id' : id
 
+
                   }).then((vale){
                     setState(() {
                       loading = false;
