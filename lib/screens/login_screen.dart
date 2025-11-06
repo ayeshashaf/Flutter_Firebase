@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_firebase/post/post_screen.dart';
+import 'package:flutter_firebase/screens/forgot_password.dart';
 import 'package:flutter_firebase/screens/signup_screen.dart';
 import 'package:flutter_firebase/utils/utils.dart';
 import 'package:flutter_firebase/widgets/round_button.dart';
@@ -121,6 +122,18 @@ class _LoginScreenState extends State<LoginScreen> {
                 }
                 ;
               },
+            ),
+            Align(
+              alignment: Alignment.bottomRight,
+              child: TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ForgotPassword()),
+                  );
+                },
+                child: Text('Forgot Password?'),
+              ),
             ),
             SizedBox(height: 20),
             Row(

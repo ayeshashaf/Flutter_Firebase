@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_firebase/firestore/firestore_list_screen.dart';
 import 'package:flutter_firebase/post/post_screen.dart';
+import 'package:flutter_firebase/screens/upload_image.dart';
 
 import 'dart:async';
 
@@ -21,7 +22,7 @@ class SplashServices {
       Timer(Duration(seconds: 3),
               () =>
               Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => FirestoreListScreen()))
+                  context, MaterialPageRoute(builder: (context) => UploadImage()))
       );
     }else{
       Timer(Duration(seconds: 3),
